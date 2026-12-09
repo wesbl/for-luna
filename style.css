@@ -1,0 +1,101 @@
+:root {
+  --navy: #0a1f5c;
+  --royal: #1b4fd8;
+  --sky: #4aa3ff;
+  --ice: #d6ecff;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*, *::before, *::after { box-sizing: inherit; }
+
+html, body { height: 100%; margin: 0; }
+
+body {
+  font-family: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  color: #fff;
+  background: linear-gradient(135deg, var(--navy), var(--royal) 45%, var(--sky) 100%);
+  background-attachment: fixed;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: .45;
+  pointer-events: none;
+}
+.b1 { width: 38vmax; height: 38vmax; background: #6fc3ff; top: -12vmax; right: -10vmax; }
+.b2 { width: 34vmax; height: 34vmax; background: #0d2f9e; bottom: -12vmax; left: -10vmax; }
+.b3 { width: 22vmax; height: 22vmax; background: #9fd8ff; bottom: 8vmax; right: 12vmax; opacity: .3; }
+
+main {
+  position: relative;
+  text-align: center;
+  padding: 24px;
+  max-width: 640px;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 7vw, 4rem);
+  line-height: 1.05;
+  margin: 0 0 14px;
+  font-weight: 800;
+}
+
+p {
+  font-size: clamp(1.05rem, 3vw, 1.35rem);
+  color: var(--ice);
+  margin: 0 0 34px;
+}
+
+.actions {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  align-items: center;
+  min-height: 64px;
+}
+
+button {
+  font: inherit;
+  font-weight: 800;
+  font-size: 1.25rem;
+  cursor: pointer;
+  border: 0;
+  border-radius: 999px;
+  padding: 16px 44px;
+}
+
+#sim {
+  background: #fff;
+  color: var(--royal);
+  box-shadow: 0 10px 30px rgba(5, 20, 80, .4);
+  transition: transform .15s;
+}
+#sim:hover { transform: scale(1.08); }
+
+#slot { display: inline-block; }
+
+#nao {
+  background: rgba(255, 255, 255, .18);
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, .7);
+  backdrop-filter: blur(4px);
+}
+#nao.solto {
+  position: fixed;
+  z-index: 5;
+  transition: left .25s ease, top .25s ease;
+}
+
+button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  #nao.solto, #sim { transition: none; }
+}
